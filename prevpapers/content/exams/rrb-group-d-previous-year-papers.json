@@ -1,0 +1,18 @@
+{
+  "shortName": "RRB Group D",
+  "name": "RRB Group D (Level 1)",
+  "conductingBody": "Railway Recruitment Boards",
+  "category": "Railway",
+  "keywords": [
+    "Group D",
+    "RRC Group D",
+    "Railway Level 1"
+  ],
+  "description": "Recruitment for Level 1 posts such as track maintainer and helper in Indian Railways.",
+  "pattern": "Computer-based test followed by a physical efficiency test and document verification. Confirm the latest details in the official notification.",
+  "syllabus": "Mathematics, general intelligence and reasoning, general science and general awareness.",
+  "eligibility": "Class 10 pass or ITI or equivalent. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://indianrailways.gov.in",
+  "featured": false,
+  "sample": true
+}

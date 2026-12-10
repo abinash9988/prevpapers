@@ -1,0 +1,18 @@
+{
+  "shortName": "RRB NTPC",
+  "name": "RRB NTPC (Non-Technical Popular Categories)",
+  "conductingBody": "Railway Recruitment Boards",
+  "category": "Railway",
+  "keywords": [
+    "NTPC",
+    "Railway NTPC",
+    "RRB Graduate level"
+  ],
+  "description": "Recruitment to non-technical posts in Indian Railways such as clerks, goods guards and station masters.",
+  "pattern": "Computer-based tests in stages, followed by skill tests or aptitude tests for some posts. Confirm the latest details in the official notification.",
+  "syllabus": "Mathematics, general intelligence and reasoning, and general awareness.",
+  "eligibility": "Class 12 or graduate level depending on the post. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://indianrailways.gov.in",
+  "featured": true,
+  "sample": true
+}

@@ -1,0 +1,122 @@
+{
+  "title": "Sample: General awareness practice test",
+  "exam": "ssc-cgl-previous-year-papers",
+  "description": "Ten sample questions to show how a mock test works. Replace with your own questions.",
+  "durationMinutes": 10,
+  "totalMarks": 10,
+  "negativeMarking": 0.25,
+  "status": "published",
+  "sample": true,
+  "questions": [
+    {
+      "question": "Which article of the Indian Constitution abolishes untouchability?",
+      "options": [
+        "Article 14",
+        "Article 15",
+        "Article 17",
+        "Article 21"
+      ],
+      "correct": 3,
+      "explanation": "Article 17 abolishes untouchability and forbids its practice in any form."
+    },
+    {
+      "question": "Who chaired the Drafting Committee of the Indian Constitution?",
+      "options": [
+        "Jawaharlal Nehru",
+        "Rajendra Prasad",
+        "B. R. Ambedkar",
+        "Sardar Vallabhbhai Patel"
+      ],
+      "correct": 3,
+      "explanation": "Dr B. R. Ambedkar was the chairman of the Drafting Committee of the Constituent Assembly."
+    },
+    {
+      "question": "The Reserve Bank of India began operations in which year?",
+      "options": [
+        "1925",
+        "1935",
+        "1947",
+        "1949"
+      ],
+      "correct": 2,
+      "explanation": "The RBI was established in 1935 under the RBI Act, 1934. It was nationalised in 1949."
+    },
+    {
+      "question": "Which of these is a Kharif crop?",
+      "options": [
+        "Wheat",
+        "Mustard",
+        "Rice",
+        "Gram"
+      ],
+      "correct": 3,
+      "explanation": "Rice is sown at the start of the monsoon and harvested in autumn, so it is a Kharif crop. Wheat, mustard and gram are Rabi crops."
+    },
+    {
+      "question": "What is the chemical symbol of sodium?",
+      "options": [
+        "So",
+        "Na",
+        "Sd",
+        "S"
+      ],
+      "correct": 2,
+      "explanation": "The symbol Na comes from the Latin name natrium."
+    },
+    {
+      "question": "The Tropic of Cancer passes through which of these states?",
+      "options": [
+        "Odisha",
+        "Maharashtra",
+        "Chhattisgarh",
+        "Karnataka"
+      ],
+      "correct": 3,
+      "explanation": "The Tropic of Cancer passes through eight states, including Chhattisgarh."
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Mercury"
+      ],
+      "correct": 2,
+      "explanation": "Iron oxide on its surface gives Mars a reddish colour."
+    },
+    {
+      "question": "Who was the first President of India?",
+      "options": [
+        "Dr S. Radhakrishnan",
+        "Dr Rajendra Prasad",
+        "Dr Zakir Husain",
+        "V. V. Giri"
+      ],
+      "correct": 2,
+      "explanation": "Dr Rajendra Prasad served as the first President of India from 1950 to 1962."
+    },
+    {
+      "question": "The Lok Sabha is the:",
+      "options": [
+        "Upper house of Parliament",
+        "Lower house of Parliament",
+        "Supreme court of India",
+        "State legislature"
+      ],
+      "correct": 2,
+      "explanation": "The Lok Sabha is the House of the People, the lower house of Parliament."
+    },
+    {
+      "question": "What is the SI unit of force?",
+      "options": [
+        "Joule",
+        "Pascal",
+        "Newton",
+        "Watt"
+      ],
+      "correct": 3,
+      "explanation": "Force is measured in newtons. One newton is the force needed to accelerate 1 kg by 1 m/s squared."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "shortName": "OPSC OCS",
+  "name": "OPSC OCS (Odisha Civil Services)",
+  "conductingBody": "Odisha Public Service Commission",
+  "category": "State PSC",
+  "keywords": [
+    "OCS",
+    "OAS",
+    "Odisha Civil Services",
+    "OPSC"
+  ],
+  "description": "Recruitment to Odisha administrative and allied services.",
+  "pattern": "Preliminary and main exams followed by an interview. Confirm the latest details in the official notification.",
+  "syllabus": "General studies in the preliminary exam, with optional and general papers in the main exam.",
+  "eligibility": "A bachelor's degree from a recognised university. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://opsc.gov.in",
+  "featured": false,
+  "sample": true
+}

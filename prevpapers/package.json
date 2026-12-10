@@ -1,0 +1,25 @@
+{
+  "name": "prevpapers",
+  "version": "1.0.0",
+  "description": "Previous year papers, mock tests and notifications for government exams. Static site.",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node scripts/serve.js",
+    "validate": "node build.js && node scripts/smoke-test.js",
+    "import:papers": "node scripts/import-csv.js papers",
+    "import:questions": "node scripts/import-csv.js questions",
+    "check-links": "node scripts/check-links.js",
+    "fetch-notifications": "node scripts/fetch-notifications.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "fuse.js": "^6.6.2",
+    "gray-matter": "^4.0.3",
+    "marked": "^14.1.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

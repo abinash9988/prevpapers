@@ -1,0 +1,5 @@
+# Cloudflare Pages settings. Most people connect the GitHub repository in the
+# Cloudflare dashboard instead; this file is only needed for `wrangler pages deploy`.
+name = "prevpapers"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

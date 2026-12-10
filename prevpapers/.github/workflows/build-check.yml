@@ -1,0 +1,19 @@
+name: Build check
+
+# Runs on every change so a typo in the admin never breaks the live site silently.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate

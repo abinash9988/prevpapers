@@ -1,0 +1,236 @@
+# PrevPapers admin (Decap CMS). See README-ADMIN.md for how to use it.
+#
+# BEFORE YOU GO LIVE, change these three things:
+#   1. backend.repo      -> your GitHub "username/repository"
+#   2. backend.base_url  -> your live site address (where /oauth/auth runs)
+#   3. site_url / display_url -> your live site address
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/prevpapers
+  branch: main
+  base_url: https://YOUR-SITE.pages.dev
+  auth_endpoint: oauth/auth
+
+# Every change goes through "Draft -> In review -> Ready" before it is published.
+publish_mode: editorial_workflow
+
+media_folder: public/uploads
+public_folder: /uploads
+
+site_url: https://YOUR-SITE.pages.dev
+display_url: https://YOUR-SITE.pages.dev
+locale: en
+
+collections:
+  # ------------------------------------------------------------------ Exams
+  - name: exams
+    label: Exams
+    label_singular: Exam
+    folder: content/exams
+    extension: json
+    format: json
+    create: true
+    # The short name becomes the web address, e.g. "SSC CGL" -> /exams/ssc-cgl-previous-year-papers/
+    slug: "{{fields.shortName}}-previous-year-papers"
+    identifier_field: shortName
+    summary: "{{shortName}} - {{conductingBody}}"
+    editor:
+      preview: false
+    fields:
+      - { label: Short name, name: shortName, widget: string, hint: "How students write it, e.g. SSC CGL. This also makes the page address." }
+      - { label: Full name, name: name, widget: string, hint: "e.g. SSC CGL (Combined Graduate Level)" }
+      - { label: Conducting body, name: conductingBody, widget: string, hint: "e.g. Staff Selection Commission" }
+      - label: Category
+        name: category
+        widget: select
+        options: [SSC, Banking, Railway, UPSC, State PSC, Defence, Teaching, Police, Other]
+      - label: Other names students search for
+        name: keywords
+        widget: list
+        required: false
+        hint: "Add one per line, e.g. CGL, Combined Graduate Level. Helps search find this exam."
+        field: { label: Name, name: keyword, widget: string }
+      - { label: Short description, name: description, widget: text, required: false }
+      - { label: Exam pattern, name: pattern, widget: text, required: false }
+      - { label: Syllabus summary, name: syllabus, widget: text, required: false }
+      - { label: Eligibility, name: eligibility, widget: text, required: false }
+      - { label: Official website, name: officialWebsite, widget: string, hint: "Full address starting with https://", pattern: ["^https?://", "Start with http:// or https://"] }
+      - { label: Show on the home page, name: featured, widget: boolean, default: false, required: false }
+      - { label: This is sample content, name: sample, widget: boolean, default: false, required: false, hint: "Turn off for real exams." }
+
+  # ----------------------------------------------------------------- Papers
+  - name: papers
+    label: Papers
+    label_singular: Paper
+    folder: content/papers
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.exam}}-{{fields.year}}-{{fields.shift}}"
+    summary: "{{exam}} - {{year}} - {{shift}}"
+    editor:
+      preview: false
+    fields:
+      - label: Exam
+        name: exam
+        widget: relation
+        collection: exams
+        search_fields: [shortName, name]
+        value_field: "{{slug}}"
+        display_fields: [shortName]
+      - { label: Year, name: year, widget: number, value_type: int, min: 1990, max: 2100 }
+      - { label: Shift or tier, name: shift, widget: string, default: "Single shift", hint: "e.g. Tier 1, Shift 2, Paper 1. Use Single shift if there is only one." }
+      - { label: Language, name: language, widget: string, default: "English, Hindi" }
+      - { label: Link to the official paper, name: officialLink, widget: string, hint: "Full address starting with https://. Link to the official site, do not upload copies.", pattern: ["^https?://", "Start with http:// or https://"] }
+      - { label: This is sample content, name: sample, widget: boolean, default: false, required: false }
+
+  # ---------------------------------------------------------- Notifications
+  - name: notifications
+    label: Notifications
+    label_singular: Notification
+    folder: content/notifications
+    extension: json
+    format: json
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{status}})"
+    editor:
+      preview: false
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Exam
+        name: exam
+        widget: relation
+        collection: exams
+        search_fields: [shortName, name]
+        value_field: "{{slug}}"
+        display_fields: [shortName]
+        required: false
+      - label: Type
+        name: category
+        widget: select
+        options: [Recruitment, Admit card, Result, Answer key, Exam date, Syllabus, Other]
+      - { label: Posted on, name: publishedDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Last date to apply, name: lastDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: Link to the official notice, name: officialLink, widget: string, pattern: ["^https?://", "Start with http:// or https://"] }
+      - { label: Short summary, name: summary, widget: text, hint: "Two or three lines in your own words." }
+      - label: Status
+        name: status
+        widget: select
+        options: [published, draft]
+        default: published
+        hint: "Draft items are saved but not shown on the website. Notices found automatically arrive as draft."
+      - { label: This is sample content, name: sample, widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------------------- Mock tests
+  - name: mockTests
+    label: Mock tests
+    label_singular: Mock test
+    folder: content/mock-tests
+    extension: json
+    format: json
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}} ({{status}})"
+    editor:
+      preview: false
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Exam
+        name: exam
+        widget: relation
+        collection: exams
+        search_fields: [shortName, name]
+        value_field: "{{slug}}"
+        display_fields: [shortName]
+        required: false
+      - { label: Short description, name: description, widget: text, required: false }
+      - { label: Time allowed (minutes), name: durationMinutes, widget: number, value_type: int, min: 1, default: 30 }
+      - { label: Total marks, name: totalMarks, widget: number, value_type: int, min: 1, default: 10 }
+      - { label: Negative marking, name: negativeMarking, widget: number, value_type: float, min: 0, max: 1, default: 0, step: 0.25, hint: "Part of a question's marks lost for a wrong answer. 0.25 = a quarter. Use 0 for no negative marking." }
+      - label: Status
+        name: status
+        widget: select
+        options: [published, draft]
+        default: draft
+        hint: "Keep it as draft while you add questions."
+      - { label: This is sample content, name: sample, widget: boolean, default: false, required: false }
+      - label: Questions
+        name: questions
+        widget: list
+        summary: "{{fields.question}}"
+        fields:
+          - { label: Question, name: question, widget: text }
+          - label: Options
+            name: options
+            widget: list
+            min: 4
+            max: 4
+            hint: "Add exactly four options."
+            field: { label: Option, name: option, widget: string }
+          - { label: Correct option (1 to 4), name: correct, widget: number, value_type: int, min: 1, max: 4, hint: "1 = first option, 4 = fourth option." }
+          - { label: Explanation, name: explanation, widget: text, required: false }
+
+  # ------------------------------------------------- Settings and pages
+  - name: site
+    label: Site settings
+    files:
+      - name: settings
+        label: Settings
+        file: content/settings.json
+        format: json
+        fields:
+          - { label: Site name, name: siteName, widget: string }
+          - { label: Site address, name: siteUrl, widget: string, hint: "Your live address, e.g. https://prevpapers.in. No slash at the end." }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Contact email, name: contactEmail, widget: string, required: false }
+          - label: Exams shown first on the home page
+            name: featuredExams
+            widget: relation
+            collection: exams
+            search_fields: [shortName, name]
+            value_field: "{{slug}}"
+            display_fields: [shortName]
+            multiple: true
+            required: false
+          - label: Mock test shown on the home page
+            name: featuredMockTest
+            widget: relation
+            collection: mockTests
+            search_fields: [title]
+            value_field: "{{slug}}"
+            display_fields: [title]
+            required: false
+          - { label: Show a "sample content" bar at the top, name: showSampleNotice, widget: boolean, default: false, required: false, hint: "Turn off when you replace the sample content." }
+          - { label: Google AdSense publisher ID, name: adsensePublisherId, widget: string, required: false, hint: "Looks like ca-pub-1234567890123456. Leave empty until AdSense approves the site." }
+          - label: AdSense ad unit IDs
+            name: adSlots
+            widget: object
+            required: false
+            hint: "Optional. Create ad units in AdSense and paste each ID here. If you use Auto ads, you can leave these empty."
+            fields:
+              - { label: Search results, name: searchResults, widget: string, required: false }
+              - { label: Exam page, above papers, name: examTop, widget: string, required: false }
+              - { label: Exam page, below papers, name: examBottom, widget: string, required: false }
+              - { label: Mock test start page, name: mockStart, widget: string, required: false }
+              - { label: Mock test result page, name: mockResult, widget: string, required: false }
+          - { label: Show grey "advertisement space" boxes before AdSense is set up, name: showAdPlaceholders, widget: boolean, default: true, required: false }
+          - label: Social links
+            name: social
+            widget: object
+            required: false
+            fields:
+              - { label: Telegram, name: telegram, widget: string, required: false }
+              - { label: WhatsApp channel, name: whatsapp, widget: string, required: false }
+              - { label: YouTube, name: youtube, widget: string, required: false }
+              - { label: Instagram, name: instagram, widget: string, required: false }
+
+  - name: pages
+    label: Pages
+    files:
+      - { name: about, label: About, file: content/pages/about.md, fields: &page_fields [{ label: Title, name: title, widget: string }, { label: Short description for Google, name: description, widget: text }, { label: Text, name: body, widget: markdown }] }
+      - { name: contact, label: Contact, file: content/pages/contact.md, fields: *page_fields }
+      - { name: privacy, label: Privacy policy, file: content/pages/privacy.md, fields: *page_fields }
+      - { name: disclaimer, label: Disclaimer, file: content/pages/disclaimer.md, fields: *page_fields }
+      - { name: terms, label: Terms of use, file: content/pages/terms.md, fields: *page_fields }

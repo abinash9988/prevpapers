@@ -1,0 +1,18 @@
+{
+  "shortName": "IBPS PO",
+  "name": "IBPS PO (Probationary Officer)",
+  "conductingBody": "Institute of Banking Personnel Selection",
+  "category": "Banking",
+  "keywords": [
+    "PO",
+    "Bank PO",
+    "IBPS Probationary Officer"
+  ],
+  "description": "Recruitment of probationary officers in participating public sector banks.",
+  "pattern": "Preliminary and main online exams followed by an interview. Confirm the latest details in the official notification.",
+  "syllabus": "English language, quantitative aptitude and reasoning in the preliminary exam, with additional sections in the main exam.",
+  "eligibility": "A bachelor's degree in any discipline. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://www.ibps.in",
+  "featured": true,
+  "sample": true
+}

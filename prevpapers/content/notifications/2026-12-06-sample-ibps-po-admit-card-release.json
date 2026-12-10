@@ -1,0 +1,11 @@
+{
+  "title": "Sample: IBPS PO admit card release",
+  "exam": "ibps-po-previous-year-papers",
+  "category": "Admit card",
+  "publishedDate": "2026-12-06",
+  "lastDate": "2027-01-05",
+  "officialLink": "https://www.ibps.in",
+  "summary": "This is sample content to show how a notification looks. Replace it with a real notification from the official website.",
+  "status": "published",
+  "sample": true
+}

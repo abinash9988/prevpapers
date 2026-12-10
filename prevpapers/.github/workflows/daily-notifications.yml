@@ -1,0 +1,40 @@
+name: Daily notification check
+
+# Looks at the official sources in config/sources.json every day and opens a pull
+# request with DRAFT notifications. Nothing is published until a person reviews it.
+on:
+  schedule:
+    - cron: "30 1 * * *" # 07:00 India time
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: fetch
+        run: npm run fetch-notifications
+      - name: Open a pull request for review
+        if: steps.fetch.outputs.count != '0'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: auto/new-notifications
+          commit-message: "Add draft notifications found today"
+          title: "New draft notifications to review"
+          body: |
+            These notices were found on the official sources in `config/sources.json`.
+            They are saved as **drafts** and are not visible on the website.
+
+            To publish one: open the admin, open Notifications, check the details,
+            write a short summary, set Status to "published", then merge this pull request.
+          labels: notifications
+          delete-branch: true

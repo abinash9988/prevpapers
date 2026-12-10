@@ -1,0 +1,23 @@
+{
+  "_help": "Official feeds and pages checked every day for new notices. Add one entry per source. type is 'rss' (an RSS or Atom feed) or 'page' (a web page with a list of links). Only items whose title contains one of the 'match' words are kept. 'exam' must be an exam address name from content/exams (the file name without .json), or leave it empty.",
+  "sources": [
+    {
+      "name": "Example: SSC notices page (turn on after checking the address)",
+      "enabled": false,
+      "type": "page",
+      "url": "https://ssc.gov.in",
+      "exam": "ssc-cgl-previous-year-papers",
+      "category": "Recruitment",
+      "match": ["CGL", "Combined Graduate Level"]
+    },
+    {
+      "name": "Example: an RSS feed (turn on after checking the address)",
+      "enabled": false,
+      "type": "rss",
+      "url": "https://example.gov.in/notices/rss.xml",
+      "exam": "",
+      "category": "Other",
+      "match": ["recruitment", "admit card", "result"]
+    }
+  ]
+}

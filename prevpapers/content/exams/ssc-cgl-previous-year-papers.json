@@ -1,0 +1,18 @@
+{
+  "shortName": "SSC CGL",
+  "name": "SSC CGL (Combined Graduate Level)",
+  "conductingBody": "Staff Selection Commission",
+  "category": "SSC",
+  "keywords": [
+    "CGL",
+    "Combined Graduate Level",
+    "SSC Graduate"
+  ],
+  "description": "Recruitment to many Group B and Group C posts in central government ministries and departments for graduates.",
+  "pattern": "Computer-based exam in tiers, followed by document verification. Sections usually cover reasoning, general awareness, quantitative aptitude and English. Confirm the latest details in the official notification.",
+  "syllabus": "Reasoning, general awareness, quantitative aptitude and English comprehension, with a higher-level quantitative paper for some posts.",
+  "eligibility": "A bachelor's degree from a recognised university, with age limits that depend on the post. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://ssc.gov.in",
+  "featured": true,
+  "sample": true
+}

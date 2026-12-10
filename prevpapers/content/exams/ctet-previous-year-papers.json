@@ -1,0 +1,18 @@
+{
+  "shortName": "CTET",
+  "name": "CTET (Central Teacher Eligibility Test)",
+  "conductingBody": "Central Board of Secondary Education",
+  "category": "Teaching",
+  "keywords": [
+    "Central TET",
+    "Teacher Eligibility Test",
+    "CBSE CTET"
+  ],
+  "description": "Eligibility test for teachers of Classes 1 to 8 in central government schools.",
+  "pattern": "Two papers: Paper 1 for Classes 1 to 5 and Paper 2 for Classes 6 to 8. Confirm the latest details in the official notification.",
+  "syllabus": "Child development and pedagogy, languages, mathematics and environmental studies or science and social studies.",
+  "eligibility": "Teaching qualification as required for the paper chosen. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://ctet.nic.in",
+  "featured": false,
+  "sample": true
+}

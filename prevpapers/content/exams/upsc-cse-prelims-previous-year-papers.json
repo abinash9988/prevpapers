@@ -1,0 +1,20 @@
+{
+  "shortName": "UPSC CSE Prelims",
+  "name": "UPSC Civil Services Examination (Preliminary)",
+  "conductingBody": "Union Public Service Commission",
+  "category": "UPSC",
+  "keywords": [
+    "UPSC",
+    "IAS",
+    "Civil Services",
+    "CSE",
+    "Prelims"
+  ],
+  "description": "First stage of the Civil Services Examination for the IAS, IPS, IFS and other central services.",
+  "pattern": "Two objective papers in the preliminary stage. Qualifying candidates take the main exam and the personality test. Confirm the latest details in the official notification.",
+  "syllabus": "General Studies and the Civil Services Aptitude Test (CSAT, qualifying).",
+  "eligibility": "A bachelor's degree from a recognised university. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://upsc.gov.in",
+  "featured": true,
+  "sample": true
+}

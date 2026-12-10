@@ -1,0 +1,17 @@
+{
+  "shortName": "SBI PO",
+  "name": "SBI PO (Probationary Officer)",
+  "conductingBody": "State Bank of India",
+  "category": "Banking",
+  "keywords": [
+    "SBI Probationary Officer",
+    "State Bank PO"
+  ],
+  "description": "Recruitment of probationary officers in the State Bank of India.",
+  "pattern": "Preliminary and main exams followed by a psychometric test, group exercise and interview. Confirm the latest details in the official notification.",
+  "syllabus": "English language, quantitative aptitude and reasoning, with a descriptive paper in the main exam.",
+  "eligibility": "A bachelor's degree in any discipline. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://sbi.co.in/web/careers",
+  "featured": false,
+  "sample": true
+}

@@ -1,0 +1,18 @@
+{
+  "shortName": "NDA",
+  "name": "NDA and NA (National Defence Academy)",
+  "conductingBody": "Union Public Service Commission",
+  "category": "Defence",
+  "keywords": [
+    "NDA",
+    "National Defence Academy",
+    "NDA NA"
+  ],
+  "description": "Entry to the Army, Navy and Air Force wings of the National Defence Academy and the Indian Naval Academy.",
+  "pattern": "Written exam followed by an SSB interview and medical examination. Confirm the latest details in the official notification.",
+  "syllabus": "Mathematics and a general ability test covering English and general knowledge.",
+  "eligibility": "Class 12 pass or appearing, within the age limits and physical standards. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://upsc.gov.in",
+  "featured": false,
+  "sample": true
+}

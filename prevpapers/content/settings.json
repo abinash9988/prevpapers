@@ -1,0 +1,29 @@
+{
+  "siteName": "PrevPapers",
+  "siteUrl": "https://prevpapers.example",
+  "tagline": "Previous year papers, mock tests and notifications for government exams",
+  "featuredExams": [
+    "ssc-cgl-previous-year-papers",
+    "rrb-ntpc-previous-year-papers",
+    "ibps-po-previous-year-papers",
+    "upsc-cse-prelims-previous-year-papers"
+  ],
+  "featuredMockTest": "sample-general-awareness-practice-test",
+  "adsensePublisherId": "",
+  "adSlots": {
+    "searchResults": "",
+    "examTop": "",
+    "examBottom": "",
+    "mockStart": "",
+    "mockResult": ""
+  },
+  "showAdPlaceholders": true,
+  "showSampleNotice": true,
+  "contactEmail": "",
+  "social": {
+    "telegram": "",
+    "whatsapp": "",
+    "youtube": "",
+    "instagram": ""
+  }
+}

@@ -1,0 +1,40 @@
+name: Weekly link check
+
+# Checks every paper and notification link once a week. If any link is broken,
+# a GitHub issue named "Broken links report" is opened or updated with the list.
+on:
+  schedule:
+    - cron: "30 2 * * 1" # Monday 08:00 India time
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: check
+        run: npm run check-links
+      - name: Open or update the report issue
+        if: steps.check.outputs.broken != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --search "Broken links report in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file reports/broken-links.md
+          else
+            gh issue create --title "Broken links report" --body-file reports/broken-links.md
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: broken-links-report
+          path: reports/broken-links.md

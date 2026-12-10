@@ -1,0 +1,18 @@
+{
+  "shortName": "SSC CHSL",
+  "name": "SSC CHSL (Combined Higher Secondary Level)",
+  "conductingBody": "Staff Selection Commission",
+  "category": "SSC",
+  "keywords": [
+    "CHSL",
+    "10+2 level",
+    "SSC 12th level"
+  ],
+  "description": "Recruitment for clerical and data entry posts for candidates who have passed Class 12.",
+  "pattern": "Computer-based exam followed by a skill or typing test for some posts. Confirm the latest details in the official notification.",
+  "syllabus": "General intelligence, quantitative aptitude, English language and general awareness.",
+  "eligibility": "Class 12 pass or equivalent, with age limits that depend on the post. Confirm the latest details in the official notification.",
+  "officialWebsite": "https://ssc.gov.in",
+  "featured": false,
+  "sample": true
+}

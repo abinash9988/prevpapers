@@ -7,9 +7,9 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/prevpapers
+  repo: abinash9988/prevpapers
   branch: main
-  base_url: https://YOUR-SITE.pages.dev
+  base_url: https://prevpapers.abinasha9861.workers.dev
   auth_endpoint: oauth/auth
 
 # Every change goes through "Draft -> In review -> Ready" before it is published.
@@ -18,8 +18,8 @@ publish_mode: editorial_workflow
 media_folder: public/uploads
 public_folder: /uploads
 
-site_url: https://YOUR-SITE.pages.dev
-display_url: https://YOUR-SITE.pages.dev
+site_url: https://prevpapers.abinasha9861.workers.dev
+display_url: https://prevpapers.abinasha9861.workers.dev
 locale: en
 
 collections:

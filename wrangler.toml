@@ -1,0 +1,18 @@
+# Cloudflare Workers settings for PrevPapers.
+#
+# The website is the finished files in /dist (made by `npm run build`) and is served
+# as static assets. worker/index.js only handles the admin login (/oauth/*).
+#
+# IMPORTANT: "name" must be the same as the Worker name in the Cloudflare dashboard.
+# Your address will be https://<name>.<your-account>.workers.dev
+
+name = "prevpapers"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+# Run the Worker script first for the login addresses only.
+run_worker_first = ["/oauth/*"]
